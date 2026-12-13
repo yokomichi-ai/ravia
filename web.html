@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web制作｜Ravia</title>
+<meta name="claude:search" content="ホームページ・LP・採用ページを作る「Web制作」の紹介ページ。作れる物、最初の画面に置く物の考え方、見本、95,000円に入っている物、ページ数で変わる料金の計算、納品後に自分で直せる仕組み、進め方、よくある質問が並ぶ。生成りと墨色の明朝体のサービス紹介ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="hp.css">
+<style>
+/* 頭の見本：骨組みのページに、写真と文字が順に入っていく（パソコンとスマホ） */
+.build{position:relative;width:100%;max-width:700px;margin-left:auto;aspect-ratio:16/12}
+.build .win{position:absolute;left:0;top:6%;width:90%}
+.build .pg .tx b{font-size:clamp(15px,1.6vw,20px)}.build .pg .info b{font-size:12.5px}
+.pg{padding:14px 16px 18px;display:grid;gap:10px}
+.pg .nv{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 "Noto Serif JP",serif}
+.pg .nv span{display:flex;gap:10px;font:400 8.5px/1 sans-serif;color:var(--sub)}
+.pg .nv em{font-style:normal;font-size:8.5px;background:var(--ink);color:var(--bg);border-radius:99px;padding:4px 9px}
+.pg .hro{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:center}
+.pg .ph{aspect-ratio:4/3;border-radius:8px;background:#ece6dc;position:relative;overflow:hidden}
+.pg .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.pg .tx b{display:block;font:500 15px/1.5 "Noto Serif JP",serif;opacity:0;transform:translateY(6px);transition:all .6s}
+.pg .tx i{display:block;font-style:normal;font-size:9px;color:var(--sub);margin-top:6px;opacity:0;transition:opacity .6s .2s}
+.sk{height:7px;border-radius:5px;background:#ece6dc;margin-top:6px;transition:opacity .5s}
+.pg .info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pg .info div{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:8.5px;color:var(--sub);min-height:44px}
+.pg .info b{display:block;font:500 11px/1.4 "Noto Serif JP",serif;color:var(--ink);opacity:0;transition:opacity .5s}
+.build.st-1 .ph img,.build.st-2 .ph img,.build.st-3 .ph img,.build.st-4 .ph img{opacity:1}
+.build.st-2 .tx b,.build.st-3 .tx b,.build.st-4 .tx b,.build.st-2 .tx i,.build.st-3 .tx i,.build.st-4 .tx i{opacity:1;transform:none}
+.build.st-2 .tx .sk,.build.st-3 .tx .sk,.build.st-4 .tx .sk{opacity:0}
+.build.st-3 .info b,.build.st-4 .info b{opacity:1}
+.sp{position:absolute;right:0;bottom:0;width:30%;background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px 9px 12px;box-shadow:0 30px 60px -30px rgba(30,30,28,.5);opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
+.build.st-4 .sp{opacity:1;transform:none}
+.sp .nt{width:34%;height:4px;border-radius:9px;background:#e7e1d7;margin:0 auto 9px}
+.sp .ph{aspect-ratio:1/1;border-radius:10px;overflow:hidden}.sp .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sp b{display:block;font:500 11px/1.5 "Noto Serif JP",serif;margin-top:8px}
+.sp .bt{margin-top:8px;height:20px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:8.5px;display:grid;place-items:center}
+.build .cap{position:absolute;left:0;bottom:-2%;font:400 11px/1 "Noto Serif JP",serif;letter-spacing:.2em;color:var(--sub)}
+
+/* 作れる物 */
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.kinds > div{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 26px 30px}
+.kinds svg{width:100%;height:150px;display:block;margin-bottom:22px;background:var(--bg);border-radius:14px}
+.kinds svg rect,.kinds svg path{fill:none;stroke:var(--ink);stroke-width:.8}
+.kinds svg .f{fill:#e6dfd4;stroke:none}.kinds svg .k{fill:var(--ink);stroke:none}
+.kinds h3{font:500 20px/1.5 "Noto Serif JP",serif;letter-spacing:.06em}
+.kinds .s{font-size:11.5px;color:var(--sub);letter-spacing:.12em}
+.kinds p{font-size:13.5px;color:var(--sub);line-height:1.95;margin-top:10px}
+
+/* 最初の画面に置く物（見本の画面に、4つの札が順に付く） */
+.anno{position:relative;padding:36px 0}
+.anno .win{position:relative;z-index:1}
+.anno .pg .hro{grid-template-columns:1fr 1fr}
+.anno .pg .ph img{opacity:1}
+.anno .pg .tx b,.anno .pg .tx i,.anno .pg .info b{opacity:1;transform:none}
+.anno .pg .tx .sk{display:none}
+.tag2{position:absolute;z-index:2;font-size:11.5px;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 14px;white-space:nowrap;opacity:0;transform:scale(.9);transition:all .5s cubic-bezier(.2,.7,.2,1)}
+.tag2::after{content:"";position:absolute;width:1px;height:22px;background:var(--ink);left:50%}
+.tag2.u::after{top:100%}.tag2.d::after{bottom:100%}
+.t1{left:4%;top:0}.t2{right:2%;top:0}.t3{left:24%;bottom:0}.t4{right:10%;bottom:0}
+.anno.st-1 .t1,.anno.st-2 .t1,.anno.st-2 .t2,.anno.st-3 .t1,.anno.st-3 .t2,.anno.st-3 .t3,.anno.st-4 .tag2{opacity:1;transform:none}
+.need{padding:0;margin-top:26px;border-top:1px solid var(--line);counter-reset:n}
+.need li{list-style:none;display:grid;grid-template-columns:34px 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.need li::before{counter-increment:n;content:counter(n);font:400 13px/1.7 "Noto Serif JP",serif;color:var(--sub)}
+.need li b{font-weight:500}
+
+/* 入っている物 */
+.inc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:40px;padding:0;border-top:1px solid var(--ink)}
+.inc2 li{list-style:none;display:grid;grid-template-columns:28px 1fr;align-items:start;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.inc2 svg{width:16px;height:16px;margin-top:5px}.inc2 svg path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .6s}
+.inc2.in svg path{stroke-dashoffset:0}
+.inc2 li:nth-child(n) svg path{transition-delay:calc(var(--i) * .08s)}
+.bring-h{font:500 15px/1.5 "Noto Serif JP",serif;letter-spacing:.12em;margin:48px 0 0}
+.bring{margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.bring li{list-style:none;padding:14px 0 14px 1.2em;border-bottom:1px solid var(--line);font-size:14.5px;position:relative;word-break:keep-all;overflow-wrap:anywhere}.bring li::before{content:"・";position:absolute;left:0;color:var(--sub)}
+
+/* 料金の計算 */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:56px}
+.calc .in2,.calc .out{border-radius:22px;padding:30px}
+.calc .in2{background:#fff;border:1px solid var(--line)}
+.calc .out{background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.calc label{font-size:12px;color:var(--sub);letter-spacing:.12em;display:block}
+.stp{display:flex;align-items:center;gap:18px;margin:14px 0 6px}
+.stp button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:none;font-size:20px;cursor:pointer;color:var(--ink)}
+.stp b{font:500 48px/1 "Noto Serif JP",serif;min-width:1.4em;text-align:center}
+.stp span{font-size:14px}
+.calc input[type=range]{width:100%;accent-color:var(--ink);margin:14px 0 4px;height:28px}
+.tg3{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.tg3 input{width:20px;height:20px;accent-color:var(--ink)}
+.out .k{font-size:12px;opacity:.6;letter-spacing:.12em}
+.out .tot{font:500 clamp(48px,5.4vw,76px)/1 "Noto Serif JP",serif;margin-top:10px}.out .tot small{font-size:18px;margin-left:4px}
+.out .br{font-size:12.5px;opacity:.7;margin-top:12px}
+.out .dy{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(245,241,235,.2);padding-top:18px;font-size:13px}
+.out .dy b{font:500 28px/1 "Noto Serif JP",serif}
+
+/* 自分で直せる（編集の画面で、営業時間の数字が書き換わる） */
+.edit .ed{display:grid;grid-template-columns:120px 1fr;min-height:250px}
+.edit .sd{border-right:1px solid var(--line);padding:14px;font-size:10px;color:var(--sub);display:grid;gap:8px;align-content:start}
+.edit .sd span{padding:5px 8px;border-radius:6px}.edit .sd span.on{background:var(--bg);color:var(--ink)}
+.edit .cv{padding:22px 24px;display:grid;gap:12px;align-content:start}
+.edit .cv .h{font:500 15px/1.5 "Noto Serif JP",serif}
+.edit .fd{font-size:12px;border:1px dashed transparent;border-radius:6px;padding:6px 8px;transition:border-color .3s}
+.edit .fd small{display:block;font-size:9.5px;color:var(--sub)}
+.edit.st-1 .fd.t,.edit.st-2 .fd.t,.edit.st-3 .fd.t{border-color:var(--ink)}
+.edit .old,.edit .new{display:inline-block}
+.edit .new{display:none}
+.edit.st-2 .old,.edit.st-3 .old,.edit.st-4 .old{display:none}
+.edit.st-2 .new,.edit.st-3 .new,.edit.st-4 .new{display:inline-block}
+.edit .new::after{content:"";display:inline-block;width:1px;height:1em;background:var(--ink);vertical-align:middle;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.edit .sv{justify-self:start;font-size:10.5px;border-radius:99px;padding:5px 14px;border:1px solid var(--ink);transition:all .3s}
+.edit.st-3 .sv,.edit.st-4 .sv{background:var(--ink);color:var(--bg)}
+
+.tiles.wtiles{grid-template-columns:1.3fr 1fr;grid-template-rows:auto}.tiles.wtiles .tile{grid-row:auto;min-height:420px}
+.stp span{white-space:nowrap}
+@media(max-width:900px){
+ .build{max-width:480px;margin:10px auto 0}
+ .kinds,.calc,.inc2{grid-template-columns:1fr}
+ .kinds > div{display:grid;grid-template-columns:120px 1fr;gap:4px 16px;padding:16px}.kinds svg{height:100px;margin:0;grid-row:1/3}.kinds p{grid-column:1/-1}
+ .tag2{font-size:10.5px;padding:5px 10px}
+ .edit .ed{grid-template-columns:84px 1fr}
+ .tiles.wtiles{grid-template-columns:1fr}
+ .tiles.wtiles .tile{min-height:300px}
+ .build .cap{bottom:-8%}
+ .stp span{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html"><svg class="mk" role="img" aria-label="Ravia" xmlns="http://www.w3.org/2000/svg" viewBox="10 28 413.82757201646086 144"><g transform="translate(0,0.5)"><path d="M39.70,78.02 L39.51,79.13 L39.37,80.23 L39.25,81.33 L39.14,82.43 L39.06,83.52 L38.99,84.61 L38.93,85.69 L38.88,86.76 L38.86,87.83 L38.84,88.89 L38.84,89.95 L38.85,91.00 L38.87,92.05 L38.91,93.09 L38.96,94.13 L39.02,95.16 L39.10,96.18 L39.19,97.20 L39.29,98.21 L39.41,99.22 L39.54,100.21 L39.68,101.21 L39.83,102.19 L40.00,103.17 L40.18,104.14 L40.37,105.11 L40.58,106.07 L40.79,107.02 L41.03,107.96 L41.27,108.90 L41.52,109.82 L41.79,110.75 L42.07,111.66 L42.37,112.56 L42.67,113.46 L42.99,114.35 L43.32,115.22 L43.66,116.10 L44.02,116.96 L44.39,117.81 L44.76,118.65 L45.15,119.49 L45.56,120.31 L45.97,121.12 L46.39,121.93 L46.83,122.72 L47.28,123.51 L47.74,124.28 L48.20,125.05 L48.68,125.80 L49.18,126.54 L49.68,127.27 L50.19,127.99 L50.71,128.70 L51.24,129.40 L51.78,130.08 L52.33,130.75 L52.89,131.42 L53.46,132.07 L54.04,132.70 L54.63,133.33 L55.22,133.94 L55.83,134.54 L56.44,135.13 L57.06,135.70 L57.69,136.26 L58.32,136.81 L58.96,137.35 L59.61,137.87 L60.27,138.38 L60.93,138.88 L61.60,139.36 L62.28,139.83 L62.96,140.28 L63.64,140.72 L64.33,141.15 L65.03,141.57 L65.73,141.97 L66.44,142.35 L67.15,142.72 L67.86,143.08 L68.58,143.43 L69.30,143.76 L70.02,144.07 L70.75,144.38 L71.48,144.67 L72.21,144.94 L72.94,145.20 L73.68,145.45 L74.42,145.68 L75.15,145.90 L75.89,146.10 L76.63,146.30 L77.38,146.47 L78.12,146.64 L78.86,146.79 L79.60,146.92 L80.34,147.04 L81.08,147.15 L81.82,147.25 L82.55,147.33 L83.29,147.40 L84.02,147.45 L84.75,147.50 L85.48,147.52 L86.21,147.54 L86.93,147.54 L87.65,147.53 L88.37,147.51 L89.09,147.47 L89.80,147.42 L90.50,147.36 L91.21,147.28 L91.90,147.19 L92.60,147.08 L93.29,146.97 L93.97,146.83 L94.65,146.68 L95.32,146.51 L95.99,146.30 L96.01,145.70 L95.38,145.43 L94.75,145.18 L94.12,144.93 L93.50,144.69 L92.89,144.44 L92.27,144.18 L91.66,143.92 L91.06,143.66 L90.46,143.39 L89.86,143.12 L89.27,142.84 L88.68,142.55 L88.10,142.26 L87.52,141.97 L86.94,141.67 L86.37,141.36 L85.80,141.05 L85.23,140.74 L84.67,140.42 L84.11,140.09 L83.56,139.77 L83.00,139.43 L82.46,139.09 L81.91,138.75 L81.37,138.40 L80.83,138.05 L80.30,137.69 L79.76,137.33 L79.23,136.97 L78.71,136.60 L78.19,136.23 L77.67,135.85 L77.15,135.47 L76.63,135.08 L76.12,134.69 L75.61,134.30 L75.10,133.90 L74.60,133.50 L74.10,133.09 L73.59,132.68 L73.10,132.27 L72.60,131.85 L72.11,131.43 L71.61,131.00 L71.12,130.57 L70.64,130.13 L70.15,129.69 L69.66,129.25 L69.18,128.80 L68.70,128.35 L68.22,127.89 L67.74,127.43 L67.26,126.96 L66.79,126.49 L66.31,126.01 L65.84,125.53 L65.37,125.04 L64.90,124.55 L64.43,124.05 L63.96,123.55 L63.49,123.04 L63.03,122.52 L62.56,122.00 L62.10,121.48 L61.64,120.94 L61.18,120.40 L60.72,119.86 L60.26,119.31 L59.80,118.75 L59.35,118.18 L58.89,117.61 L58.44,117.03 L57.99,116.44 L57.54,115.85 L57.09,115.25 L56.64,114.64 L56.20,114.02 L55.76,113.39 L55.31,112.76 L54.87,112.12 L54.44,111.47 L54.00,110.81 L53.57,110.14 L53.14,109.46 L52.71,108.77 L52.28,108.08 L51.86,107.37 L51.44,106.66 L51.02,105.93 L50.61,105.20 L50.19,104.45 L49.79,103.70 L49.38,102.93 L48.98,102.16 L48.59,101.37 L48.19,100.57 L47.80,99.76 L47.42,98.95 L47.04,98.12 L46.67,97.27 L46.30,96.42 L45.93,95.56 L45.57,94.68 L45.22,93.80 L44.87,92.90 L44.52,91.99 L44.19,91.07 L43.86,90.13 L43.53,89.19 L43.21,88.23 L42.90,87.26 L42.59,86.28 L42.29,85.29 L42.00,84.28 L41.71,83.26 L41.43,82.23 L41.15,81.19 L40.87,80.13 L40.60,79.07 L40.30,77.98Z" fill="currentColor"/><path d="M159.70,77.98 L159.40,79.07 L159.13,80.13 L158.85,81.19 L158.57,82.23 L158.29,83.26 L158.00,84.28 L157.71,85.29 L157.41,86.28 L157.10,87.26 L156.79,88.23 L156.47,89.19 L156.14,90.13 L155.81,91.07 L155.48,91.99 L155.13,92.90 L154.78,93.80 L154.43,94.68 L154.07,95.56 L153.70,96.42 L153.33,97.27 L152.96,98.12 L152.58,98.95 L152.20,99.76 L151.81,100.57 L151.41,101.37 L151.02,102.16 L150.62,102.93 L150.21,103.70 L149.81,104.45 L149.39,105.20 L148.98,105.93 L148.56,106.66 L148.14,107.37 L147.72,108.08 L147.29,108.77 L146.86,109.46 L146.43,110.14 L146.00,110.81 L145.56,111.47 L145.13,112.12 L144.69,112.76 L144.24,113.39 L143.80,114.02 L143.36,114.64 L142.91,115.25 L142.46,115.85 L142.01,116.44 L141.56,117.03 L141.11,117.61 L140.65,118.18 L140.20,118.75 L139.74,119.31 L139.28,119.86 L138.82,120.40 L138.36,120.94 L137.90,121.48 L137.44,122.00 L136.97,122.52 L136.51,123.04 L136.04,123.55 L135.57,124.05 L135.10,124.55 L134.63,125.04 L134.16,125.53 L133.69,126.01 L133.21,126.49 L132.74,126.96 L132.26,127.43 L131.78,127.89 L131.30,128.35 L130.82,128.80 L130.34,129.25 L129.85,129.69 L129.36,130.13 L128.88,130.57 L128.39,131.00 L127.89,131.43 L127.40,131.85 L126.90,132.27 L126.41,132.68 L125.90,133.09 L125.40,133.50 L124.90,133.90 L124.39,134.30 L123.88,134.69 L123.37,135.08 L122.85,135.47 L122.33,135.85 L121.81,136.23 L121.29,136.60 L120.77,136.97 L120.24,137.33 L119.70,137.69 L119.17,138.05 L118.63,138.40 L118.09,138.75 L117.54,139.09 L117.00,139.43 L116.44,139.77 L115.89,140.09 L115.33,140.42 L114.77,140.74 L114.20,141.05 L113.63,141.36 L113.06,141.67 L112.48,141.97 L111.90,142.26 L111.32,142.55 L110.73,142.84 L110.14,143.12 L109.54,143.39 L108.94,143.66 L108.34,143.92 L107.73,144.18 L107.11,144.44 L106.50,144.69 L105.88,144.93 L105.25,145.18 L104.62,145.43 L103.99,145.70 L104.01,146.30 L104.68,146.51 L105.35,146.68 L106.03,146.83 L106.71,146.97 L107.40,147.08 L108.10,147.19 L108.79,147.28 L109.50,147.36 L110.20,147.42 L110.91,147.47 L111.63,147.51 L112.35,147.53 L113.07,147.54 L113.79,147.54 L114.52,147.52 L115.25,147.50 L115.98,147.45 L116.71,147.40 L117.45,147.33 L118.18,147.25 L118.92,147.15 L119.66,147.04 L120.40,146.92 L121.14,146.79 L121.88,146.64 L122.62,146.47 L123.37,146.30 L124.11,146.10 L124.85,145.90 L125.58,145.68 L126.32,145.45 L127.06,145.20 L127.79,144.94 L128.52,144.67 L129.25,144.38 L129.98,144.07 L130.70,143.76 L131.42,143.43 L132.14,143.08 L132.85,142.72 L133.56,142.35 L134.27,141.97 L134.97,141.57 L135.67,141.15 L136.36,140.72 L137.04,140.28 L137.72,139.83 L138.40,139.36 L139.07,138.88 L139.73,138.38 L140.39,137.87 L141.04,137.35 L141.68,136.81 L142.31,136.26 L142.94,135.70 L143.56,135.13 L144.17,134.54 L144.78,133.94 L145.37,133.33 L145.96,132.70 L146.54,132.07 L147.11,131.42 L147.67,130.75 L148.22,130.08 L148.76,129.40 L149.29,128.70 L149.81,127.99 L150.32,127.27 L150.82,126.54 L151.32,125.80 L151.80,125.05 L152.26,124.28 L152.72,123.51 L153.17,122.72 L153.61,121.93 L154.03,121.12 L154.44,120.31 L154.85,119.49 L155.24,118.65 L155.61,117.81 L155.98,116.96 L156.34,116.10 L156.68,115.22 L157.01,114.35 L157.33,113.46 L157.63,112.56 L157.93,111.66 L158.21,110.75 L158.48,109.82 L158.73,108.90 L158.97,107.96 L159.21,107.02 L159.42,106.07 L159.63,105.11 L159.82,104.14 L160.00,103.17 L160.17,102.19 L160.32,101.21 L160.46,100.21 L160.59,99.22 L160.71,98.21 L160.81,97.20 L160.90,96.18 L160.98,95.16 L161.04,94.13 L161.09,93.09 L161.13,92.05 L161.15,91.00 L161.16,89.95 L161.16,88.89 L161.14,87.83 L161.12,86.76 L161.07,85.69 L161.01,84.61 L160.94,83.52 L160.86,82.43 L160.75,81.33 L160.63,80.23 L160.49,79.13 L160.30,78.02Z" fill="currentColor"/><path d="M59.78,82.02 L59.77,82.79 L59.78,83.56 L59.80,84.33 L59.82,85.09 L59.86,85.84 L59.90,86.59 L59.95,87.34 L60.01,88.07 L60.07,88.80 L60.14,89.53 L60.22,90.25 L60.30,90.96 L60.39,91.67 L60.49,92.37 L60.60,93.06 L60.71,93.75 L60.83,94.43 L60.95,95.11 L61.08,95.78 L61.22,96.45 L61.36,97.11 L61.51,97.76 L61.67,98.41 L61.83,99.05 L62.00,99.69 L62.18,100.31 L62.36,100.94 L62.55,101.55 L62.74,102.16 L62.94,102.77 L63.15,103.37 L63.36,103.96 L63.58,104.55 L63.80,105.12 L64.03,105.70 L64.26,106.26 L64.50,106.83 L64.75,107.38 L65.00,107.93 L65.26,108.47 L65.52,109.00 L65.79,109.53 L66.06,110.05 L66.34,110.57 L66.63,111.08 L66.92,111.58 L67.21,112.07 L67.51,112.56 L67.81,113.04 L68.12,113.52 L68.44,113.98 L68.76,114.44 L69.08,114.90 L69.41,115.35 L69.74,115.79 L70.08,116.22 L70.42,116.65 L70.76,117.06 L71.11,117.48 L71.47,117.88 L71.82,118.28 L72.18,118.67 L72.55,119.05 L72.92,119.43 L73.29,119.80 L73.67,120.16 L74.05,120.51 L74.43,120.86 L74.82,121.20 L75.21,121.53 L75.60,121.86 L76.00,122.18 L76.39,122.49 L76.80,122.79 L77.20,123.09 L77.61,123.37 L78.02,123.65 L78.43,123.93 L78.84,124.19 L79.26,124.45 L79.68,124.70 L80.10,124.95 L80.52,125.18 L80.94,125.41 L81.37,125.63 L81.79,125.84 L82.22,126.05 L82.65,126.25 L83.08,126.44 L83.52,126.62 L83.95,126.80 L84.38,126.97 L84.82,127.13 L85.25,127.28 L85.69,127.43 L86.13,127.57 L86.56,127.70 L87.00,127.82 L87.44,127.94 L87.88,128.05 L88.31,128.15 L88.75,128.25 L89.19,128.34 L89.62,128.42 L90.06,128.49 L90.50,128.56 L90.93,128.62 L91.37,128.67 L91.80,128.72 L92.23,128.75 L92.67,128.78 L93.10,128.81 L93.53,128.82 L93.95,128.83 L94.38,128.84 L94.81,128.83 L95.23,128.82 L95.65,128.80 L96.07,128.77 L96.49,128.72 L96.51,128.28 L96.10,128.20 L95.69,128.13 L95.29,128.05 L94.88,127.97 L94.48,127.89 L94.08,127.80 L93.67,127.70 L93.27,127.60 L92.87,127.50 L92.47,127.39 L92.08,127.28 L91.68,127.16 L91.28,127.03 L90.89,126.90 L90.49,126.77 L90.10,126.63 L89.71,126.48 L89.32,126.33 L88.93,126.18 L88.54,126.02 L88.15,125.85 L87.76,125.68 L87.38,125.51 L86.99,125.33 L86.61,125.14 L86.23,124.95 L85.85,124.76 L85.47,124.56 L85.09,124.35 L84.72,124.14 L84.34,123.93 L83.97,123.71 L83.60,123.48 L83.23,123.25 L82.86,123.02 L82.49,122.78 L82.13,122.54 L81.76,122.29 L81.40,122.03 L81.04,121.77 L80.68,121.51 L80.32,121.24 L79.96,120.96 L79.61,120.68 L79.25,120.40 L78.90,120.11 L78.55,119.81 L78.20,119.51 L77.86,119.21 L77.51,118.89 L77.17,118.58 L76.83,118.26 L76.49,117.93 L76.15,117.60 L75.81,117.26 L75.48,116.92 L75.15,116.57 L74.81,116.22 L74.49,115.86 L74.16,115.49 L73.84,115.12 L73.51,114.75 L73.19,114.37 L72.87,113.98 L72.56,113.59 L72.24,113.19 L71.93,112.78 L71.62,112.37 L71.32,111.96 L71.01,111.53 L70.71,111.11 L70.41,110.67 L70.11,110.23 L69.82,109.79 L69.53,109.33 L69.24,108.87 L68.95,108.41 L68.67,107.94 L68.39,107.46 L68.11,106.98 L67.84,106.49 L67.56,105.99 L67.30,105.49 L67.03,104.98 L66.77,104.46 L66.51,103.94 L66.26,103.41 L66.00,102.87 L65.76,102.33 L65.51,101.78 L65.27,101.22 L65.03,100.66 L64.80,100.09 L64.57,99.51 L64.35,98.93 L64.13,98.33 L63.91,97.74 L63.70,97.13 L63.49,96.52 L63.29,95.90 L63.09,95.27 L62.89,94.64 L62.70,94.00 L62.52,93.35 L62.34,92.69 L62.16,92.03 L61.99,91.36 L61.82,90.68 L61.66,90.00 L61.51,89.31 L61.36,88.61 L61.21,87.90 L61.07,87.19 L60.94,86.47 L60.81,85.74 L60.68,85.00 L60.56,84.26 L60.45,83.51 L60.34,82.75 L60.22,81.98Z" fill="currentColor"/><path d="M139.78,81.98 L139.66,82.75 L139.55,83.51 L139.44,84.26 L139.32,85.00 L139.19,85.74 L139.06,86.47 L138.93,87.19 L138.79,87.90 L138.64,88.61 L138.49,89.31 L138.34,90.00 L138.18,90.68 L138.01,91.36 L137.84,92.03 L137.66,92.69 L137.48,93.35 L137.30,94.00 L137.11,94.64 L136.91,95.27 L136.71,95.90 L136.51,96.52 L136.30,97.13 L136.09,97.74 L135.87,98.33 L135.65,98.93 L135.43,99.51 L135.20,100.09 L134.97,100.66 L134.73,101.22 L134.49,101.78 L134.24,102.33 L134.00,102.87 L133.74,103.41 L133.49,103.94 L133.23,104.46 L132.97,104.98 L132.70,105.49 L132.44,105.99 L132.16,106.49 L131.89,106.98 L131.61,107.46 L131.33,107.94 L131.05,108.41 L130.76,108.87 L130.47,109.33 L130.18,109.79 L129.89,110.23 L129.59,110.67 L129.29,111.11 L128.99,111.53 L128.68,111.96 L128.38,112.37 L128.07,112.78 L127.76,113.19 L127.44,113.59 L127.13,113.98 L126.81,114.37 L126.49,114.75 L126.16,115.12 L125.84,115.49 L125.51,115.86 L125.19,116.22 L124.85,116.57 L124.52,116.92 L124.19,117.26 L123.85,117.60 L123.51,117.93 L123.17,118.26 L122.83,118.58 L122.49,118.89 L122.14,119.21 L121.80,119.51 L121.45,119.81 L121.10,120.11 L120.75,120.40 L120.39,120.68 L120.04,120.96 L119.68,121.24 L119.32,121.51 L118.96,121.77 L118.60,122.03 L118.24,122.29 L117.87,122.54 L117.51,122.78 L117.14,123.02 L116.77,123.25 L116.40,123.48 L116.03,123.71 L115.66,123.93 L115.28,124.14 L114.91,124.35 L114.53,124.56 L114.15,124.76 L113.77,124.95 L113.39,125.14 L113.01,125.33 L112.62,125.51 L112.24,125.68 L111.85,125.85 L111.46,126.02 L111.07,126.18 L110.68,126.33 L110.29,126.48 L109.90,126.63 L109.51,126.77 L109.11,126.90 L108.72,127.03 L108.32,127.16 L107.92,127.28 L107.53,127.39 L107.13,127.50 L106.73,127.60 L106.33,127.70 L105.92,127.80 L105.52,127.89 L105.12,127.97 L104.71,128.05 L104.31,128.13 L103.90,128.20 L103.49,128.28 L103.51,128.72 L103.93,128.77 L104.35,128.80 L104.77,128.82 L105.19,128.83 L105.62,128.84 L106.05,128.83 L106.47,128.82 L106.90,128.81 L107.33,128.78 L107.77,128.75 L108.20,128.72 L108.63,128.67 L109.07,128.62 L109.50,128.56 L109.94,128.49 L110.38,128.42 L110.81,128.34 L111.25,128.25 L111.69,128.15 L112.12,128.05 L112.56,127.94 L113.00,127.82 L113.44,127.70 L113.87,127.57 L114.31,127.43 L114.75,127.28 L115.18,127.13 L115.62,126.97 L116.05,126.80 L116.48,126.62 L116.92,126.44 L117.35,126.25 L117.78,126.05 L118.21,125.84 L118.63,125.63 L119.06,125.41 L119.48,125.18 L119.90,124.95 L120.32,124.70 L120.74,124.45 L121.16,124.19 L121.57,123.93 L121.98,123.65 L122.39,123.37 L122.80,123.09 L123.20,122.79 L123.61,122.49 L124.00,122.18 L124.40,121.86 L124.79,121.53 L125.18,121.20 L125.57,120.86 L125.95,120.51 L126.33,120.16 L126.71,119.80 L127.08,119.43 L127.45,119.05 L127.82,118.67 L128.18,118.28 L128.53,117.88 L128.89,117.48 L129.24,117.06 L129.58,116.65 L129.92,116.22 L130.26,115.79 L130.59,115.35 L130.92,114.90 L131.24,114.44 L131.56,113.98 L131.88,113.52 L132.19,113.04 L132.49,112.56 L132.79,112.07 L133.08,111.58 L133.37,111.08 L133.66,110.57 L133.94,110.05 L134.21,109.53 L134.48,109.00 L134.74,108.47 L135.00,107.93 L135.25,107.38 L135.50,106.83 L135.74,106.26 L135.97,105.70 L136.20,105.12 L136.42,104.55 L136.64,103.96 L136.85,103.37 L137.06,102.77 L137.26,102.16 L137.45,101.55 L137.64,100.94 L137.82,100.31 L138.00,99.69 L138.17,99.05 L138.33,98.41 L138.49,97.76 L138.64,97.11 L138.78,96.45 L138.92,95.78 L139.05,95.11 L139.17,94.43 L139.29,93.75 L139.40,93.06 L139.51,92.37 L139.61,91.67 L139.70,90.96 L139.78,90.25 L139.86,89.53 L139.93,88.80 L139.99,88.07 L140.05,87.34 L140.10,86.59 L140.14,85.84 L140.18,85.09 L140.20,84.33 L140.22,83.56 L140.23,82.79 L140.22,82.02Z" fill="currentColor"/><circle cx="100" cy="66" r="13" fill="currentColor"/></g><path d="M202.9798353909465 98.48261316872428C202.9798353909465 90.34351851851852 202.9798353909465 83.53755144032922 203.190329218107 76.80174897119342H210.41728395061727C218.76687242798354 76.80174897119342 222.55576131687243 80.5906378600823 222.55576131687243 87.25627572016461C222.55576131687243 93.71141975308642 218.13539094650207 98.48261316872428 209.9261316872428 98.48261316872428ZM228.02860082304528 121.9175925925926 224.2397119341564 109.49845679012346C222.48559670781893 103.95545267489712 220.1701646090535 101.35936213991769 215.81995884773661 100.37705761316873C224.2397119341564 98.83343621399177 228.66008230452675 93.50092592592593 228.66008230452675 87.32644032921812C228.66008230452675 78.76635802469136 221.99444444444444 73.92500000000001 210.5576131687243 73.92500000000001H189.6485596707819V76.38076131687242L196.9456790123457 77.15257201646091C197.15617283950618 83.8883744855967 197.15617283950618 90.7645061728395 197.15617283950618 97.5704732510288V101.4295267489712C197.15617283950618 108.30565843621399 197.15617283950618 115.1116255144033 196.9456790123457 121.7772633744856L189.6485596707819 122.54907407407407V125.075H210.48744855967078V122.54907407407407L203.190329218107 121.7772633744856C202.9798353909465 115.18179012345679 202.9798353909465 108.5161522633745 202.9798353909465 101.2891975308642H207.68086419753087C214.13600823045266 101.2891975308642 216.5917695473251 102.62232510288067 218.20555555555555 108.72664609053498L221.71378600823044 121.35627572016462C222.55576131687243 124.51368312757202 224.38004115226337 125.77664609053498 228.94074074074075 125.77664609053498C231.25617283950618 125.77664609053498 233.08045267489712 125.42582304526749 234.3434156378601 125.075V122.54907407407407Z M265.7771604938272 117.07623456790124C261.2866255144033 120.65462962962962 259.2518518518519 121.9175925925926 256.30493827160495 121.9175925925926C252.51604938271606 121.9175925925926 249.84979423868313 120.02314814814815 249.84979423868313 115.81327160493828C249.84979423868313 113.00668724279836 251.1127572016461 110.05977366255144 257.91872427983543 107.46368312757201C259.8131687242799 106.69187242798354 262.90041152263376 105.70956790123458 265.7771604938272 104.9377572016461ZM277.28415637860087 120.93528806584362C276.2316872427984 122.0579218106996 275.38971193415637 122.61923868312758 274.1267489711934 122.61923868312758C272.232304526749 122.61923868312758 271.10967078189304 121.35627572016462 271.10967078189304 117.28672839506173V100.65771604938271C271.10967078189304 91.53631687242799 267.32078189300415 88.0280864197531 259.53251028806585 88.0280864197531C252.09506172839508 88.0280864197531 246.62222222222223 91.46615226337448 245.14876543209877 97.21965020576133C245.28909465020578 98.90360082304527 246.48189300411525 99.88590534979424 248.23600823045268 99.88590534979424C250.06028806584362 99.88590534979424 251.1127572016461 98.83343621399177 251.6740740740741 96.79866255144033L253.21769547325104 91.60648148148148C255.04197530864198 90.975 256.65576131687243 90.83467078189301 258.1292181069959 90.83467078189301C263.46172839506175 90.83467078189301 265.7771604938272 92.72911522633746 265.7771604938272 100.44722222222222V102.69248971193416C262.5495884773663 103.39413580246914 259.1816872427984 104.37644032921811 256.44526748971197 105.21841563786009C246.90288065843623 108.65648148148148 244.16646090534982 112.09454732510288 244.16646090534982 116.79557613168724C244.16646090534982 122.82973251028807 248.65699588477366 126.05730452674898 254.27016460905352 126.05730452674898C258.8308641975309 126.05730452674898 261.6374485596708 124.02253086419753 265.9174897119342 119.67232510288066C266.54897119341564 123.53137860082305 268.79423868312756 125.91697530864198 272.372633744856 125.91697530864198C274.82839506172843 125.91697530864198 276.7930041152264 124.934670781893 278.4769547325103 122.40874485596709Z M321.83868312757204 89.01039094650206H307.66543209876545V91.46615226337448L314.0504115226338 92.37829218106995L304.788683127572 118.7601851851852L294.75514403292186 92.23796296296297L301.4909465020576 91.46615226337448V89.01039094650206H283.9497942386831V91.46615226337448L288.58065843621404 92.09763374485597L302.26275720164614 125.56615226337449H304.92901234567904L317.41831275720165 92.30812757201646L321.83868312757204 91.46615226337448Z M338.88868312757205 78.55586419753087C341.41460905349794 78.55586419753087 343.3792181069959 76.80174897119342 343.3792181069959 74.27582304526749C343.3792181069959 71.67973251028806 341.41460905349794 69.99578189300411 338.88868312757205 69.99578189300411C336.4329218106996 69.99578189300411 334.46831275720166 71.67973251028806 334.46831275720166 74.27582304526749C334.46831275720166 76.80174897119342 336.4329218106996 78.55586419753087 338.88868312757205 78.55586419753087ZM341.8355967078189 121.9175925925926C341.7654320987654 118.05853909465021 341.69526748971197 112.65586419753086 341.69526748971197 109.07746913580247V98.76327160493827L341.90576131687243 88.79989711934157L340.85329218106995 88.09825102880659L329.8374485596708 91.74681069958848V94.0622427983539L336.2925925925926 94.4832304526749C336.4329218106996 97.9914609053498 336.4329218106996 100.79804526748971 336.4329218106996 105.14825102880658V109.07746913580247C336.4329218106996 112.65586419753086 336.3627572016461 118.05853909465021 336.2925925925926 121.9175925925926L330.2584362139918 122.82973251028807V125.075H347.3786008230453V122.82973251028807Z M380.3559670781893 117.07623456790124C375.86543209876544 120.65462962962962 373.830658436214 121.9175925925926 370.88374485596705 121.9175925925926C367.0948559670782 121.9175925925926 364.42860082304526 120.02314814814815 364.42860082304526 115.81327160493828C364.42860082304526 113.00668724279836 365.69156378600826 110.05977366255144 372.49753086419753 107.46368312757201C374.391975308642 106.69187242798354 377.47921810699586 105.70956790123458 380.3559670781893 104.9377572016461ZM391.86296296296297 120.93528806584362C390.8104938271605 122.0579218106996 389.9685185185185 122.61923868312758 388.7055555555556 122.61923868312758C386.81111111111113 122.61923868312758 385.68847736625514 121.35627572016462 385.68847736625514 117.28672839506173V100.65771604938271C385.68847736625514 91.53631687242799 381.89958847736625 88.0280864197531 374.111316872428 88.0280864197531C366.6738683127572 88.0280864197531 361.20102880658436 91.46615226337448 359.7275720164609 97.21965020576133C359.8679012345679 98.90360082304527 361.06069958847735 99.88590534979424 362.81481481481484 99.88590534979424C364.6390946502058 99.88590534979424 365.69156378600826 98.83343621399177 366.2528806584362 96.79866255144033L367.79650205761317 91.60648148148148C369.6207818930041 90.975 371.2345679012346 90.83467078189301 372.70802469135805 90.83467078189301C378.04053497942385 90.83467078189301 380.3559670781893 92.72911522633746 380.3559670781893 100.44722222222222V102.69248971193416C377.1283950617284 103.39413580246914 373.7604938271605 104.37644032921811 371.02407407407406 105.21841563786009C361.48168724279833 108.65648148148148 358.7452674897119 112.09454732510288 358.7452674897119 116.79557613168724C358.7452674897119 122.82973251028807 363.2358024691358 126.05730452674898 368.84897119341565 126.05730452674898C373.409670781893 126.05730452674898 376.2162551440329 124.02253086419753 380.4962962962963 119.67232510288066C381.1277777777778 123.53137860082305 383.3730452674897 125.91697530864198 386.9514403292181 125.91697530864198C389.4072016460905 125.91697530864198 391.3718106995885 124.934670781893 393.0557613168724 122.40874485596709Z" fill="currentColor"/></svg></a>
+  <nav><a href="ops.html">業務改善</a><a href="web.html" class="on">Web制作</a><a href="index.html#works">見本</a><span class="dd"><a href="web.html#price">料金</a><span class="ddm"><span class="ddb"><a href="ops.html#price">業務改善の料金</a><a href="web.html#price">Web制作の料金</a></span></span></span><a href="index.html#maker">ごあいさつ</a><a class="cta" href="contact.html">ご相談</a><button class="menu-btn" type="button" aria-label="メニューを開く"><i></i></button></nav>
+</header>
+<div class="sheet-menu" aria-label="メニュー"><button class="x" type="button" aria-label="閉じる">×</button><a href="index.html">ホーム<small>TOP</small></a><a href="ops.html">業務改善<small>SERVICE 01</small></a><a href="web.html">Web制作<small>SERVICE 02</small></a><a href="index.html#works">見本<small>WORKS</small></a><a href="ops.html#price">業務改善の料金<small>PRICE</small></a><a href="web.html#price">Web制作の料金<small>PRICE</small></a><a href="index.html#maker">ごあいさつ<small>ABOUT</small></a><a href="contact.html">ご相談<small>CONTACT</small></a></div>
+<div class="sub-bg" aria-hidden="true"><svg viewBox="0 0 400 400"><ellipse cx="200" cy="200" rx="190" ry="70" transform="rotate(-25 200 200)"/><ellipse cx="200" cy="200" rx="190" ry="70" transform="rotate(55 200 200)"/><ellipse cx="200" cy="200" rx="150" ry="52" transform="rotate(145 200 200)"/><ellipse cx="200" cy="200" rx="110" ry="110" transform="rotate(0 200 200)"/></svg></div>
+<main>
+<section class="phead">
+  <div>
+    <div class="crumb rv"><a href="index.html">ホーム</a><span>/</span><span><span class="nw">事業内容</span></span><span>/</span><span><span class="nw">Web制作</span></span></div>
+    <div class="label rv">SERVICE 02</div>
+    <h1 class="rv">Web制作</h1>
+    <p class="lead rv">ホームページ・<wbr>LP・<wbr>採用ページを<wbr>作ります。<wbr>基本の<wbr>値段は<span class="nw">1ページ</span>分で、<wbr>ページを<wbr>増やす<wbr>時は<span class="nw">1ページ</span>ずつ<wbr>足せます。<wbr>スマホと<wbr>パソコンの<wbr>両方で<wbr>見やすく<wbr>作り、<wbr>公開した<wbr>後は<wbr>ご自身で<wbr>直せる<wbr>形で<span class="nw">お渡しします。</span></p>
+    <dl class="facts rv"><div><dt><span class="nw">1ページ</span></dt><dd>95,000<small>円</small></dd></div><div><dt>お届け</dt><dd>14<small>日</small></dd></div><div><dt><span class="nw">公開までの修正</span></dt><dd><span class="nw">何度でも</span></dd></div></dl>
+    <div class="cta-row rv"><a class="btn dark" href="https://coconala.com/services/4570878" target="_blank" rel="noopener">ココナラの<span class="nw">出品ページ</span><em>→</em></a><a class="btn line" href="#calc">料金を<span class="nw">計算する</span><em>→</em></a></div>
+  </div>
+  <div class="build rv" data-loop="4" data-ms="1500" aria-label="ページができていく見本の画面">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>kotone.example</span></div>
+      <div class="pg"><div class="nv">ことね<wbr>整体院<span>施術内容　料金　アクセス <em>ご予約</em></span></div>
+        <div class="hro"><div class="tx"><b>からだが<wbr>整うと、<br>日々がもっと<wbr>軽や<span class="nw">かに。</span></b><i>1人で<wbr>営む、<wbr>駅から<span class="nw">5分</span>の整体院です。</i><div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:85%"></div></div><div class="ph"><img src="img/kotone.jpg" alt=""></div></div>
+        <div class="info"><div>料金<b><span class="nw">60分</span> <span class="nw">5,500円</span></b></div><div>営業時間<b>10:00〜19:00</b></div><div>場所<b>駅から<wbr>徒歩<span class="nw">5分</span></b></div></div></div></div>
+    <div class="sp"><div class="nt"></div><div class="ph"><img src="img/kotone.jpg" alt=""></div><b>からだが<wbr>整うと、<wbr>日々がもっと<wbr>軽や<span class="nw">かに。</span></b><div class="bt">ご予約</div></div>
+    <span class="cap">見本：架空の<span class="nw">整体院</span></span>
+  </div>
+</section>
+
+<section class="sec"><div class="panel">
+  <div class="big-en">Make</div>
+  <div class="label rv">WHAT WE MAKE</div>
+  <h2 class="rv"><span class="nw">作れる物</span></h2>
+  <p class="lead rv">どれも、<wbr>業種とお客さんに<wbr>合わせて、<wbr>色・<wbr>写真の<wbr>見せ方・<wbr>ページの<wbr>組み立てを<span class="nw">決めます。</span></p>
+  <div class="kinds">
+    <div class="rv"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="40" y="14" width="160" height="122" rx="6"/><rect class="f" x="52" y="26" width="136" height="44" rx="3"/><path d="M52 80h90M52 88h70M52 104h136M52 112h136M52 120h100"/><rect class="k" x="150" y="78" width="38" height="12" rx="6"/></svg><span class="s">1枚の<span class="nw">ページ</span></span><h3>LP</h3><p>サービスの<wbr>紹介・<wbr>採用・<wbr>イベントなど、<span class="nw">1つ</span>の話を<wbr>上から<wbr>順に<wbr>読んでもらうページです。</p></div>
+    <div class="rv"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="26" y="20" width="112" height="110" rx="6"/><rect class="f" x="36" y="40" width="92" height="34" rx="3"/><path d="M36 30h40M96 30h32M36 84h92M36 92h70"/><rect x="150" y="20" width="64" height="32" rx="4"/><rect x="150" y="59" width="64" height="32" rx="4"/><rect x="150" y="98" width="64" height="32" rx="4"/><path d="M138 36h12M138 75h12M138 114h12"/></svg><span class="s">トップ＋いくつかの<wbr>ページ</span><h3><span class="nw">ホームページ</span></h3><p>トップに、<wbr>会社概要・<wbr>料金・<wbr>アクセス・<wbr>お問い合わせなどの<wbr>ページを<wbr>つなげます。<span class="nw">2ページ目</span>からは<wbr>オプションです。</p></div>
+    <div class="rv"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="78" y="10" width="84" height="130" rx="12"/><rect class="f" x="88" y="26" width="64" height="40" rx="4"/><path d="M88 76h64M88 84h46M88 98h20M114 98h20M140 98h12"/><rect class="k" x="88" y="116" width="64" height="12" rx="6"/></svg><span class="s">働く人を<span class="nw">集める</span></span><h3><span class="nw">採用ページ</span></h3><p>働く様子・<span class="nw">1日</span>の流れ・<wbr>数字を<wbr>見せて、<wbr>応募の<wbr>入口までつなげます。</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="panel">
+  <div class="big-en">First</div>
+  <div class="two">
+    <div>
+      <div class="label rv">FIRST VIEW</div>
+      <h2 class="rv">初めて<wbr>見る人が<br>気にすることを、<br>最初の<wbr>画面の<span class="nw">近くに。</span></h2>
+      <p class="lead rv">お店の<wbr>ページを<wbr>開いた<wbr>人が<wbr>最初に<wbr>探すのは、<wbr>この<span class="nw">4つ</span>です。<wbr>どれも、<wbr>スクロールしなくても<wbr>見える<wbr>所か、<wbr>そのすぐ<wbr>下に<span class="nw">置きます。</span></p>
+      <ol class="need rv"><li><span><b>料金</b><span class="nw">　いくらかかるか</span></span></li><li><span><b>場所と<span class="nw">営業時間</span></b>　行けるか、<span class="nw">開いているか</span></span></li><li><span><b>様子</b>　どんなお<wbr>店か、<wbr>どんな<wbr>人が<span class="nw">いるか</span></span></li><li><span><b>入口</b>　予約・<wbr>問い合わせ・<wbr>応募の<span class="nw">ボタン</span></span></li></ol>
+    </div>
+    <div class="anno rv" data-loop="4" data-ms="1100" aria-label="最初の画面に4つの札が付く見本">
+      <span class="tag2 u t1"><span class="nw">様子（写真）</span></span><span class="tag2 u t2">入口</span>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>kotone.example</span></div>
+        <div class="pg"><div class="nv">ことね<wbr>整体院<span>施術内容　料金　アクセス <em>ご予約</em></span></div>
+          <div class="hro"><div class="ph"><img src="img/kotone.jpg" alt=""></div><div class="tx"><b>からだが<wbr>整うと、<br>日々がもっと<wbr>軽や<span class="nw">かに。</span></b><i>1人で<wbr>営む、<wbr>駅から<span class="nw">5分</span>の整体院です。</i></div></div>
+          <div class="info"><div>料金<b><span class="nw">60分</span> <span class="nw">5,500円</span></b></div><div>営業時間<b>10:00〜19:00</b></div><div>場所<b>駅から<wbr>徒歩<span class="nw">5分</span></b></div></div></div></div>
+      <span class="tag2 d t3">料金</span><span class="tag2 d t4">場所と<span class="nw">営業時間</span></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="works"><div class="panel">
+  <div class="big-en">Works</div>
+  <div class="label rv">WORKS</div>
+  <h2 class="rv">これまでに<span class="nw">作った<mark>見本</mark></span></h2>
+  <div class="tiles wtiles">
+    <a class="tile rv" href="index.html#works" ><img src="img/yuinoki.jpg" alt="木が育つ採用ページ" loading="lazy"><div class="t"><div class="k">採用ページ</div><h3>介護の<span class="nw">会社「ゆいの木」</span></h3><p>社名の<wbr>「木」を<wbr>主役にして、<wbr>読み進めると<wbr>枝が<span class="nw">のびる採用ページ。</span></p></div><span class="ar">→</span></a>
+    <a class="tile rv" href="index.html#works" ><img src="img/kotone.jpg" alt="整体院のホームページ" loading="lazy"><div class="t"><div class="k">ホームページ</div><h3>整体院「ことね<span class="nw">整体院」</span></h3><p>1人で<wbr>営む整体院の、<wbr>片手で<span class="nw">読めるページ。</span></p></div><span class="ar">→</span></a>
+  </div>
+  <p class="note">見本の<wbr>会社・<wbr>人物・<wbr>数字は<wbr>架空です。<wbr>写真は<wbr>イメージ（無料素材）です。</p>
+</div></section>
+
+<section class="sec" id="price"><div class="panel">
+  <div class="big-en">Include</div>
+  <div class="label rv">INCLUDED</div>
+  <h2 class="rv"><span class="nw">95,000円</span>に<span class="nw">入っている物</span></h2>
+  <p class="lead rv"><span class="nw">1ページ</span>分（LP1枚、<wbr>または<wbr>ホームページの<wbr>トップ）の<span class="nw">中身です。</span></p>
+  <ul class="inc2 rv">
+    <li style="--i:0"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4L14 4"/></svg>構成案と<wbr>デザイン（<span class="nw">1ページ</span>は段<span class="nw">8つまで）</span></li>
+    <li style="--i:1"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4L14 4"/></svg>スマホと<wbr>パソコンの<span class="nw">両方に対応</span></li>
+    <li style="--i:2"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4L14 4"/></svg>お問い<span class="nw">合わせフォーム</span></li>
+    <li style="--i:3"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4L14 4"/></svg>足りない<wbr>写真は<wbr>無料素材から<wbr>選んで<span class="nw">入れる</span></li>
+    <li style="--i:4"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4L14 4"/></svg>独自ドメインを<span class="nw">つなぐ設定</span></li>
+    <li style="--i:5"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4L14 4"/></svg>検索に<wbr>出るための<span class="nw">基本の設定</span></li>
+    <li style="--i:6"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4L14 4"/></svg>更新の<span class="nw">仕方のメモ</span></li>
+    <li style="--i:7"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4L14 4"/></svg>公開から<span class="nw">1か月</span>は、<wbr>崩れ・<wbr>誤字・<wbr>小さな<wbr>差し替えを<span class="nw">無料で直す</span></li>
+  </ul>
+  <h3 class="bring-h rv">ご<span class="nw">用意いただく物</span></h3>
+  <ul class="bring rv">
+    <li>写真と<wbr>文章（文章を<wbr>こちらで<wbr>書く時は<wbr>「文章の<wbr>代筆」<wbr><span class="nw">20,000円）</span></li>
+    <li><span class="nw">STUDIO の</span><wbr>アカウント<wbr><span class="nw">（無料）</span></li>
+    <li>独自ドメインを<wbr>使う時だけ、<wbr>ドメイン代と<wbr><span class="nw">STUDIO の</span><wbr><span class="nw">有料プランの料金</span></li>
+  </ul>
+</div></section>
+
+<section class="sec" id="calc-sec"><div class="panel">
+  <div class="big-en">Price</div>
+  <div class="label rv">PRICE</div>
+  <h2 class="rv">ページの<wbr>数で、<span class="nw">料金を計算</span></h2>
+  <p class="lead rv">トップが<wbr>基本の<wbr>値段に<wbr>入り、<span class="nw">2ページ目</span>から<span class="nw">1ページ15,000円</span>です。<wbr>お支払いは<wbr>ココナラを<span class="nw">通します。</span></p>
+  <div class="calc rv" id="calc">
+    <div class="in2">
+      <label for="pg">ページの<wbr>数</label>
+      <div class="stp"><button type="button" data-step="-1" aria-label="1ページ減らす">−</button><b id="pv">1</b><span>ページ</span><button type="button" data-step="1" aria-label="1ページ増やす">＋</button></div>
+      <input type="range" id="pg" min="1" max="10" value="1" aria-label="ページの数">
+      <label class="tg3"><input type="checkbox" id="dai">文章の<wbr>代筆を<wbr>付ける（＋20,000円）</label>
+      <p class="ex-note">代筆の<wbr>値段は<span class="nw">1ページ目</span>の分です。<span class="nw">2ページ目</span>からの<wbr>代筆は、<wbr>ページの<wbr>量を<wbr>聞いてからお<span class="nw">出しします。</span></p>
+    </div>
+    <div class="out">
+      <div><div class="k">合計</div><div class="tot"><span id="tot">95,000</span><small>円</small></div><div class="br" id="br">95,000円</div></div>
+      <div class="dy"><span>お<span class="nw">届けの目安</span></span><span><b id="days">14</b> 日</span></div>
+    </div>
+  </div>
+  <p class="ex-note rv">お届けの<wbr>日数は、<wbr>写真と<wbr>文章が<wbr>そろった<wbr>日から<wbr>数えます。<wbr>独自ドメインを<wbr>使う場合は、<wbr>STUDIO の<wbr>有料プランの<wbr>料金がお客さまにかかります。<wbr>2026年12月時点の<span class="nw">料金です。</span></p>
+</div></section>
+
+<section class="sec"><div class="panel">
+  <div class="big-en">Yours</div>
+  <div class="two">
+    <div class="win edit rv" data-loop="4" data-ms="1300" aria-label="編集の画面で営業時間を書き換える見本">
+      <div class="bar"><i></i><i></i><i></i><span>STUDIO（お客さまの<wbr>アカウント）</span></div>
+      <div class="ed"><div class="sd"><span>ページ</span><span class="on">トップ</span><span>料金</span><span><span class="nw">アクセス</span></span></div>
+        <div class="cv"><div class="h">ことね<wbr>整体院</div><div class="fd">料金<small><span class="nw">60分</span> <span class="nw">5,500円</span></small></div><div class="fd t">営業時間<small><span class="old">10:00〜19:00</span><span class="new">10:00〜20:00</span></small></div><div class="fd">定休日<small>水曜日</small></div><span class="sv"><span class="nw">公開する</span></span></div></div>
+    </div>
+    <div>
+      <div class="label rv">AFTER LAUNCH</div>
+      <h2 class="rv">公開した<wbr>後は、<br>ご自身で<span class="nw">直せます。</span></h2>
+      <p class="lead rv">ページは、<wbr>お客さまの STUDIO アカウントの<wbr>中で<wbr>作ります。<wbr>持ち主はお客さまなので、<wbr>営業時間や<wbr>写真が<wbr>変わった<wbr>時に、<wbr>ご自身で<wbr>直して<span class="nw">公開できます。</span></p>
+      <ul class="opt-list rv" style="margin-top:24px;padding:0;border-top:1px solid var(--line)">
+        <li style="list-style:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px">当方は<wbr>編集者として<wbr>招待していただき、<wbr>お渡しの<wbr>後は<span class="nw">外していただけます</span></li>
+        <li style="list-style:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px">STUDIO の<wbr>無料プランなら、<wbr>月額は<span class="nw">かかりません</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="panel">
+  <div class="big-en">Flow</div>
+  <div class="label rv">FLOW</div>
+  <h2 class="rv">進め方</h2>
+  <p class="lead rv">やり<wbr>取りは<wbr>ココナラの<wbr>メッセージで<span class="nw">進めます。</span></p>
+  <div class="steps4">
+    <div class="rv"><div class="d">メッセージ</div><h3><span class="nw">聞き取り</span></h3><p>業種・<wbr>作りたいページ・<wbr>今の<wbr>困りごとを<span class="nw">聞かせてください。</span></p></div>
+    <div class="rv"><div class="d">構成案</div><h3>案を<span class="nw">お出しする</span></h3><p>どの<wbr>ページに、<wbr>どの<wbr>順で<wbr>何を<wbr>見せるかをお<span class="nw">出しします。</span></p></div>
+    <div class="rv"><div class="d"><span class="nw">14日</span>（<span class="nw">1ページ</span>）</div><h3>制作</h3><p>写真と<wbr>文章をお預かりして、<wbr>ページを<span class="nw">作ります。</span></p></div>
+    <div class="rv"><div class="d">確認</div><h3><span class="nw">直して公開</span></h3><p>できあがりを<wbr>見ていただき、<wbr>直したい<wbr>所を<wbr>直してから<span class="nw">公開します。</span></p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="panel">
+  <div class="big-en">FAQ</div>
+  <div class="label rv">FAQ</div>
+  <h2 class="rv"><span class="nw">よくある質問</span></h2>
+  <div class="faq rv">
+    <details><summary><span class="q">ホームページは<wbr>何ページまで<span class="nw">作れますか？</span></span><i></i></summary><div class="ans"><p>上限は<wbr>決めていません。<wbr>トップが<wbr>基本の<wbr>値段に<wbr>入り、<span class="nw">2ページ目</span>から<span class="nw">1ページ15,000円</span>です。<span class="nw">5ページ</span>なら <span class="nw">95,000円</span><span class="nw">＋15,000円</span>×4 で <span class="nw">155,000円です。</span></p></div></details>
+    <details><summary><span class="q">写真が<span class="nw">ありません。</span></span><i></i></summary><div class="ans"><p>スマホで<wbr>撮った<wbr>写真で<wbr>作れます。<wbr>撮る場所と<wbr>枚数の<wbr>リストをお渡しします。<wbr>足りない<wbr>写真は、<wbr>無料素材から<wbr>選んで<span class="nw">入れます。</span></p></div></details>
+    <details><summary><span class="q">文章を<wbr>考えるのが<span class="nw">苦手です。</span></span><i></i></summary><div class="ans"><p>有料オプション「文章の<wbr>代筆」で、<wbr>こちらが<wbr>書きます。<wbr>メッセージで<wbr>聞かせていただければ<span class="nw">大丈夫です。</span></p></div></details>
+    <details><summary><span class="q">月額の<wbr>費用は<span class="nw">かかりますか？</span></span><i></i></summary><div class="ans"><p>STUDIO の<wbr>無料プランなら、<wbr>かかりません。<wbr>独自ドメインを<wbr>使う場合だけ、<wbr>STUDIO の<wbr>有料プランの<wbr>料金が<span class="nw">かかります。</span></p></div></details>
+    <details><summary><span class="q">問い合わせや<wbr>応募は<span class="nw">増えますか？</span></span><i></i></summary><div class="ans"><p>数はお約束できません。<wbr>初めて<wbr>見る人が<wbr>知りたいことを<wbr>最初の<wbr>画面の<wbr>近くに<wbr>置き、<wbr>入口までの<wbr>道を<span class="nw">短くします。</span></p></div></details>
+  </div>
+</div></section>
+
+<section class="sec" id="contact"><div class="panel contact">
+  <div class="big-en">Contact</div>
+  <canvas id="lines2" aria-hidden="true"></canvas>
+  <div class="label rv">CONTACT</div>
+  <h2 class="rv">Web制作の<br>ご相談は、<span class="nw">ココナラから。</span></h2>
+  <p class="lead rv">ご購入の<wbr>前に、<wbr>メッセージだけで<wbr>相談できます。<wbr>業種と、<wbr>作りたいページ、<wbr>ページの<wbr>数を<wbr>書いて<span class="nw">送ってください。</span></p>
+  <div class="btns rv"><a class="btn" href="https://coconala.com/services/4570878" target="_blank" rel="noopener">Web制作の<span class="nw">出品ページ</span><em>→</em></a><a class="btn ghost" href="contact.html"><span class="nw">相談の仕方</span><em>→</em></a></div>
+</div></section>
+</main>
+<footer><span><a href="index.html" aria-label="Ravia ホーム"><img src="img/logo.svg" alt="Ravia" class="mk"></a></span><span class="fnav"><a href="ops.html">業務改善</a><a href="web.html">Web制作</a><a href="contact.html">ご相談</a></span><span>© 2026 Ravia</span></footer>
+<div id="bar"></div>
+<script src="hp.js"></script>
+</body>
+</html>

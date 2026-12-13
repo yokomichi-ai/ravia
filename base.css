@@ -1,0 +1,247 @@
+/* 手本：J 東京システムハウス（淡い地に細い線の輪）・M システムサポートHD（点と線）
+   借りた作り：最初の画面を細い線の図形が埋める／線は細く薄く、ゆっくり動く／言葉は図形の脇に小さく置く
+   Ravia の型：線の図形はロゴの「差し出す2つの手」と「喜びの粒」。色は生成りと墨だけ。字は明朝（Noto Serif JP） */
+:root{--bg:#F5F1EB;--ink:#1E1E1C;--sub:#6e685f}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:15px/1.9 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.05em;-webkit-font-smoothing:antialiased}
+header{position:fixed;inset:0 0 auto;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px)}
+.logo{color:var(--ink);display:block}.logo .mk{height:34px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px);font-size:13px}
+nav a{color:var(--ink);text-decoration:none}
+nav .cta{border:1px solid var(--ink);border-radius:99px;padding:9px 20px;transition:background .3s,color .3s}
+nav .cta:hover{background:var(--ink);color:var(--bg)}
+.hero{position:relative;height:100svh;min-height:620px}
+#lines{position:fixed;inset:0;width:100%;height:100vh;display:block;z-index:0;pointer-events:none}
+.copy{position:absolute;left:clamp(20px,6vw,96px);bottom:clamp(56px,11vh,120px);z-index:2;max-width:560px}
+.copy .en{font:400 12px/1 "Noto Serif JP",serif;letter-spacing:.32em;color:var(--sub);margin-bottom:28px;display:block}
+h1{font:500 clamp(30px,3.6vw,50px)/1.55 "Noto Serif JP","Hiragino Mincho ProN",serif;letter-spacing:.08em}
+h1 span{display:block}
+.copy p{margin-top:26px;color:var(--sub);font-size:14px}
+.tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.tags span{font-size:12px;border:1px solid rgba(30,30,28,.25);border-radius:99px;padding:3px 14px;background:rgba(245,241,235,.7)}
+.scroll{position:absolute;right:clamp(20px,4vw,56px);bottom:40px;z-index:2;font:400 11px/1 "Noto Serif JP",serif;letter-spacing:.3em;color:var(--sub);writing-mode:vertical-rl}
+.scroll::after{content:"";display:block;width:1px;height:56px;background:var(--ink);opacity:.4;margin:14px auto 0}
+.next{padding:120px clamp(20px,6vw,96px);color:var(--sub);font-size:13px}
+@media(max-width:760px){nav a:not(.cta){display:none}.copy{bottom:48px;right:20px}h1{font-size:26px}.scroll{display:none}}
+
+/* ── 下の段（手本 J・M の下の段から借りた作り）────────────
+   ・最初の画面の線を背景に残し、中身は背景の上に浮いた大きな角丸の板に載せる
+   ・事業の中身を図で見せる（J の事業の輪 → Ravia は粒のまわりを回る3つの軌道）
+   ・大きな絵のタイル（M の写真タイル → 写真の代わりに、動く見本の画面）
+   lp-craft：1 大きさの差（巨大な英字の帯）／3 小さな英字ラベル／5 日数の軸／7 数字を大きく／8 暗い段への切り替え／11 端の入口
+   名前のある動き：トースト通知・チェックアニメ・通知バッジ・スケルトンスクリーン・シェイク・リップル・ボタンプレス・アコーディオン */
+:root{--paper:#FBF8F3;--line:rgba(30,30,28,.14)}
+main,footer,.band{position:relative;z-index:1}
+header{transition:background .4s,color .4s}
+header.solid{background:rgba(245,241,235,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header.dark .logo,header.dark nav a{color:var(--bg)}header.dark nav .cta{border-color:var(--bg)}header.dark.solid{background:rgba(30,30,28,.8)}
+#bar{position:fixed;left:0;top:0;height:1px;background:var(--ink);width:0;z-index:4}
+.sec{padding:clamp(40px,6vw,80px) clamp(14px,3vw,40px)}
+.panel{max-width:1240px;margin:0 auto;background:rgba(251,248,243,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(30,30,28,.06);border-radius:32px;box-shadow:0 40px 90px -60px rgba(30,30,28,.45);padding:clamp(40px,6.5vw,96px) clamp(24px,6vw,88px);position:relative;overflow:hidden}
+.label{display:flex;align-items:center;gap:14px;font:400 12px/1 "Noto Serif JP",serif;letter-spacing:.32em;color:var(--sub);margin-bottom:24px}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+h2{font:500 clamp(28px,3.2vw,46px)/1.6 "Noto Serif JP","Hiragino Mincho ProN",serif;letter-spacing:.08em}
+.lead{margin-top:20px;color:var(--sub);max-width:600px;line-height:2.1}
+.big-en{position:absolute;right:clamp(16px,4vw,60px);top:clamp(20px,3vw,40px);font:400 clamp(60px,10vw,150px)/1 "Noto Serif JP",serif;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(30,30,28,.12);pointer-events:none;user-select:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+mark{background:none;color:inherit;background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:0 92%;background-size:0 1px;transition:background-size 1.1s cubic-bezier(.2,.7,.2,1) .4s}
+.in mark{background-size:100% 1px}
+/* 巨大な英字の帯（流れ続ける） */
+.band{overflow:hidden;padding:clamp(20px,3vw,40px) 0;white-space:nowrap}
+.band .tr{display:inline-flex;gap:60px;animation:band 46s linear infinite;font:400 clamp(56px,9vw,132px)/1.1 "Noto Serif JP",serif;letter-spacing:.02em}
+.band span{color:transparent;-webkit-text-stroke:1px rgba(30,30,28,.28)}.band span.f{color:var(--ink);-webkit-text-stroke:0}
+.band i{display:inline-block;width:.18em;height:.18em;border-radius:50%;background:var(--ink);vertical-align:middle;margin:0 .1em}
+@keyframes band{to{transform:translateX(-50%)}}
+/* 悩み：3枚の札 */
+.worries{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.wc{background:#fff;border-radius:20px;padding:34px 28px 30px;border:1px solid var(--line);position:relative}
+.wc .n{font:400 13px/1 "Noto Serif JP",serif;letter-spacing:.2em;color:var(--sub)}
+.wc svg{width:70px;height:70px;margin:22px 0 18px;display:block}
+.wc svg *{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.wc p{font:500 18px/1.8 "Noto Serif JP",serif;letter-spacing:.05em}
+.wc small{display:block;margin-top:10px;color:var(--sub);font-size:13px;line-height:1.9}
+.wc.in .shake{animation:shake 2.6s ease-in-out infinite;transform-origin:35px 40px}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-9deg)}78%{transform:rotate(8deg)}82%{transform:rotate(-6deg)}86%{transform:rotate(4deg)}90%{transform:rotate(0)}}
+.wc .wave{opacity:0}.wc.in .wave{animation:wave 2.6s ease-out infinite}
+@keyframes wave{0%,70%{opacity:0}80%{opacity:1}100%{opacity:0}}
+.wc.in .dust{animation:dust 3s ease-in-out infinite}
+@keyframes dust{0%,100%{opacity:.25}50%{opacity:.8}}
+.answer{margin-top:56px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.answer p{font:500 clamp(22px,2.4vw,32px)/1.7 "Noto Serif JP",serif;letter-spacing:.06em}
+.answer span{color:var(--sub);font-size:14px;max-width:420px}
+/* 事業の図：粒のまわりを回る3つの軌道 */
+.svc-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.orbit{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-left:auto}
+.orbit svg{width:100%;height:100%;overflow:visible}
+.orbit .ring{fill:none;stroke:rgba(30,30,28,.28);stroke-width:.8}
+.orbit .ring.hl{stroke:var(--ink);stroke-width:1.4}
+.orbit .tag{position:absolute;transform:translate(-50%,-50%);background:var(--paper);border:1px solid var(--ink);border-radius:99px;padding:8px 18px;font:500 14px/1 "Noto Serif JP",serif;letter-spacing:.08em;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.orbit .tag.on{background:var(--ink);color:var(--bg)}
+.orbit .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font:400 11px/1.6 "Noto Serif JP",serif;letter-spacing:.2em;color:var(--sub)}
+/* 事業の3つ：文と動く見本の画面を交互に */
+.svc{display:grid;gap:28px;margin-top:72px}
+.srow{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,56px)}
+.srow:nth-child(2){grid-template-columns:1.1fr 1fr}.srow:nth-child(2) .txt{order:2}
+.srow .no{font:400 56px/1 "Noto Serif JP",serif;color:rgba(30,30,28,.14)}
+.srow h3{font:500 26px/1.5 "Noto Serif JP",serif;letter-spacing:.08em;margin-top:10px}
+.srow p{margin-top:14px;font-size:14.5px;color:var(--sub);line-height:2.05}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chips span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.srow .price{margin-top:24px;display:flex;align-items:baseline;gap:14px;font-size:12px;color:var(--sub)}
+.srow .price{flex-wrap:wrap}.srow .price>span{white-space:nowrap}.srow .price .note{flex-basis:100%;margin-top:2px}
+.srow .price b{white-space:nowrap;font:500 34px/1 "Noto Serif JP",serif;color:var(--ink);letter-spacing:.03em}.srow .price b small{font-size:14px;margin-left:3px}
+.stage{position:relative;background:var(--bg);border-radius:18px;min-height:340px;overflow:hidden;border:1px solid var(--line)}
+/* 見本1：予約の表（チェックアニメ・トースト通知・通知バッジ） */
+.sheet{position:absolute;inset:44px 24px 24px;background:#fff;border-radius:10px;border:1px solid var(--line);font-size:12px;overflow:hidden}
+.sheet .hd,.sheet .r{display:grid;grid-template-columns:52px 1fr 90px 64px;gap:8px;align-items:center;padding:0 14px;height:40px;border-bottom:1px solid rgba(30,30,28,.07)}
+.sheet .hd{color:var(--sub);font-size:11px;letter-spacing:.1em;background:#faf7f2}
+.sheet .r{opacity:0;transform:translateY(8px);transition:all .5s}
+.sheet .r.show{opacity:1;transform:none}
+.pill{justify-self:start;white-space:nowrap;border-radius:99px;padding:3px 10px;font-size:11px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:5px}
+.pill.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill svg{width:11px;height:11px}.pill svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .5s .15s}
+.pill.ok svg path{stroke-dashoffset:0}
+.toast{position:absolute;left:50%;top:10px;transform:translate(-50%,-140%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:12px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);transition:transform .6s cubic-bezier(.2,.9,.2,1.1);white-space:nowrap;z-index:2}
+.toast.show{transform:translate(-50%,0)}
+.toast i{width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.bell{position:absolute;right:20px;top:10px;width:28px;height:28px}
+.bell svg{width:28px;height:28px}.bell svg path{fill:none;stroke:var(--ink);stroke-width:1.3}
+.bell b{position:absolute;right:-3px;top:-3px;min-width:16px;height:16px;border-radius:99px;background:var(--ink);color:var(--bg);font:500 10px/16px sans-serif;text-align:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.bell b.show{transform:scale(1)}
+.stage .cap{position:absolute;left:24px;top:14px;font:400 11px/1 "Noto Serif JP",serif;letter-spacing:.2em;color:var(--sub)}
+/* 見本2：スマホの採用LP（スケルトンスクリーン → 中身） */
+.phone{position:absolute;left:50%;top:28px;transform:translateX(-50%);width:200px;height:400px;border-radius:30px;background:#fff;border:1px solid rgba(30,30,28,.25);box-shadow:0 30px 60px -30px rgba(30,30,28,.5);overflow:hidden;padding:30px 16px 16px}
+.phone::before{content:"";position:absolute;left:50%;top:10px;width:56px;height:6px;border-radius:9px;background:rgba(30,30,28,.15);transform:translateX(-50%)}
+.sk{background:linear-gradient(90deg,#eee9e1 0,#f7f3ed 40%,#eee9e1 80%);background-size:200% 100%;animation:sk 1.3s linear infinite;border-radius:6px}
+@keyframes sk{to{background-position:-200% 0}}
+.phone .l{height:9px;margin-top:9px}.phone .l.s{width:60%}
+.phone .tree{height:150px;margin-top:6px;border-radius:12px;position:relative;overflow:hidden}
+.phone .real{position:absolute;inset:30px 16px 16px;opacity:0;transition:opacity .6s}
+.phone.done .real{opacity:1}.phone.done .skel{opacity:0}
+.phone .skel{transition:opacity .4s}
+.phone .real h4{font:500 14px/1.6 "Noto Serif JP",serif;letter-spacing:.04em}
+.phone .real svg{width:100%;height:150px;margin-top:6px}
+.phone .real svg path{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240}
+.phone.done .real svg path{animation:grow 2.4s cubic-bezier(.3,.6,.2,1) forwards}
+.phone .real svg circle{fill:var(--ink);opacity:0}.phone.done .real svg circle{animation:pop .5s forwards}
+@keyframes grow{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+.phone .real p{font-size:10.5px;line-height:1.8;color:var(--sub);margin-top:6px}
+.phone .apply{position:absolute;left:16px;right:16px;bottom:16px;height:38px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:12px;display:grid;place-items:center;letter-spacing:.1em}
+.phone.done .apply{animation:press 2.4s 2.4s ease-in-out infinite}
+@keyframes press{0%,80%,100%{transform:scale(1)}86%{transform:scale(.94)}}
+/* 見本3：パソコンのホームページ（写真がゆっくり流れ、予約の入口に印が寄る） */
+.laptop{position:absolute;left:50%;top:34px;transform:translateX(-50%);width:86%;max-width:520px}
+.laptop .scr{aspect-ratio:16/10;border-radius:10px 10px 0 0;border:1px solid rgba(30,30,28,.25);border-bottom:0;overflow:hidden;background:#fff;position:relative}
+.laptop .scr img{width:100%;height:100%;object-fit:cover;object-position:top;animation:pan 14s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.08) translate(2%,0)}to{transform:scale(1.08) translate(-2%,-3%)}}
+.laptop .base{height:12px;background:#e6e0d6;border-radius:0 0 12px 12px;margin:0 -5%;border:1px solid rgba(30,30,28,.18)}
+.cursor{position:absolute;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(245,241,235,.6);left:30%;top:70%;animation:cur 6s ease-in-out infinite}
+.cursor::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1px solid var(--ink);animation:rip 6s ease-out infinite}
+@keyframes cur{0%,10%{left:30%;top:72%}45%,70%{left:76%;top:62%}100%{left:30%;top:72%}}
+@keyframes rip{0%,46%{transform:scale(1);opacity:0}48%{opacity:.8}62%{transform:scale(3.4);opacity:0}100%{opacity:0}}
+.stage.web{min-height:380px}
+.stage.web .laptop{left:8%;top:52px;transform:none;width:72%}
+.stage.web .phone{left:auto;right:6%;top:40px;transform:scale(.78);transform-origin:top right}
+/* 見本：大きなタイル（M の写真タイル） */
+.tiles{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:20px;margin-top:56px}
+.tile{position:relative;border-radius:22px;overflow:hidden;display:block;color:#fff;text-decoration:none;min-height:300px;background:#ddd}
+.tile:first-child{grid-row:span 2;min-height:540px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:none}
+.tile .t{position:absolute;left:0;right:0;bottom:0;z-index:1;background:#1e1e1c;padding:18px 84px 20px 26px}
+.tile .k{font:400 11px/1 "Noto Serif JP",serif;letter-spacing:.24em;opacity:.8}
+.tile h3{font:600 19px/1.6 "Noto Serif JP",serif;letter-spacing:.05em;margin-top:8px}
+.tile p{font-size:12.5px;opacity:.82;margin-top:4px;line-height:1.8}
+.tile .ar{position:absolute;right:22px;bottom:22px;z-index:1;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;transition:background .3s,color .3s}
+.tile:hover .ar{background:#fff;color:var(--ink)}
+.note{margin-top:28px;font-size:12px;color:var(--sub)}
+/* 料金 */
+.prices{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:56px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px 30px;display:flex;flex-direction:column;gap:6px}
+.pc .cat{font:400 11px/1 "Noto Serif JP",serif;letter-spacing:.24em;color:var(--sub)}
+.pc h3{font:500 20px/1.6 "Noto Serif JP",serif;letter-spacing:.06em;margin-top:8px}
+.pc small{color:var(--sub);font-size:12.5px}
+.pc .yen{margin-top:18px;font:500 clamp(40px,4.6vw,60px)/1 "Noto Serif JP",serif;letter-spacing:.02em}.pc .yen small{font-size:16px;color:var(--ink);margin-left:4px}
+.pc .inc{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;font-size:12.5px;line-height:1.7;color:var(--ink)}.pc .inc li{padding-left:1.1em;position:relative}.pc .inc li::before{content:"・";position:absolute;left:0;color:var(--sub)}
+.pc.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.pc.wide .yen{margin:0;font-size:24px}
+/* 進め方 */
+.flow{margin-top:64px;position:relative;padding-left:64px}
+.flow::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.flow .fill{position:absolute;left:15px;top:6px;width:1px;background:var(--ink);height:0}
+.step{position:relative;padding-bottom:52px;display:grid;grid-template-columns:200px 1fr;gap:24px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-55px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);transition:background .5s,transform .5s}
+.step.on::before{background:var(--ink);transform:scale(1.15)}
+.step .day{font:400 12px/1.4 "Noto Serif JP",serif;letter-spacing:.2em;color:var(--sub)}
+.step h3{font:500 22px/1.5 "Noto Serif JP",serif;letter-spacing:.08em;margin-top:6px}
+.step p{font-size:14px;color:var(--sub);line-height:2}
+/* よくある質問 */
+.faq{margin-top:48px;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 4px;font:500 17px/1.7 "Noto Serif JP",serif;letter-spacing:.05em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);position:relative;transition:background .3s}
+.faq summary:hover i{background:#fff}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:8px;top:14px;width:12px;height:1px;background:var(--ink);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.faq summary i::after{transform:rotate(90deg)}.faq details[open] summary i::after{transform:rotate(0)}
+.faq .ans{overflow:hidden;height:0;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.faq .ans p{padding:0 4px 28px;color:var(--sub);font-size:14.5px;line-height:2.1;max-width:780px}
+/* 相談（暗い段） */
+.contact{background:var(--ink);color:var(--bg)}
+.contact .label{color:rgba(245,241,235,.6)}.contact .label::before{background:var(--bg)}
+.contact h2{font-size:clamp(32px,4.4vw,60px)}.contact .lead{color:rgba(245,241,235,.7)}
+.contact .big-en{-webkit-text-stroke:1px rgba(245,241,235,.14)}
+.contact canvas{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(52%,620px);aspect-ratio:1;pointer-events:none}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:44px;position:relative;z-index:1}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:18px;padding:20px 30px;border-radius:99px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.06em;transition:transform .15s}
+.btn.ghost{background:transparent;color:var(--bg);border:1px solid rgba(245,241,235,.5)}
+.btn:active{transform:scale(.97)}
+.btn em{font-style:normal;transition:transform .4s cubic-bezier(.2,.7,.2,1)}.btn:hover em{transform:translateX(5px)}
+.btn .rp{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.18;animation:rp .7s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+footer{padding:40px clamp(20px,6vw,96px) 48px;font-size:12px;color:var(--sub);display:flex;justify-content:space-between;gap:20px}
+footer .mk{height:26px;width:auto}
+.side{position:fixed;right:0;top:50%;transform:translate(100%,-50%);z-index:5;writing-mode:vertical-rl;background:var(--ink);color:var(--bg);text-decoration:none;font:400 12px/1 "Noto Serif JP",serif;letter-spacing:.3em;padding:22px 13px;border-radius:8px 0 0 8px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.side.show{transform:translate(0,-50%)}
+@media(max-width:900px){.worries,.prices,.svc-top,.tiles{grid-template-columns:1fr}.srow,.srow:nth-child(2){grid-template-columns:1fr}.srow:nth-child(2) .txt{order:0}.tile:first-child{grid-row:auto;min-height:320px}.orbit{margin:0 auto;max-width:360px}.step{grid-template-columns:1fr;gap:6px}.contact canvas{opacity:.25;right:-35%;width:100%}.side{display:none}.pc.wide{flex-direction:column;align-items:flex-start}.panel{border-radius:24px}.contact h2{font-size:24px}.big-en{font-size:56px}.sheet{inset:44px 10px 14px;font-size:11px}.sheet .hd,.sheet .r{grid-template-columns:38px 1fr 40px 62px;gap:6px;padding:0 10px}.sheet .r span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.orbit .tag{font-size:12px;padding:6px 12px}.stage.web .laptop{width:80%;left:4%}.stage.web .phone{transform:scale(.62)}.stage.web{min-height:310px}.srow .price{flex-wrap:wrap}.srow .price b{white-space:nowrap}.toast{font-size:11px}}
+@media(max-width:760px){
+.prices{gap:10px;margin-top:32px}
+.pc{display:grid;grid-template-columns:1fr auto;column-gap:14px;row-gap:2px;padding:16px 18px;border-radius:16px;align-items:center}.pc .inc{grid-column:1/-1}
+.pc>*{grid-column:1}
+.pc h3{font-size:15.5px;margin-top:2px;line-height:1.5}
+.pc small{font-size:11.5px;line-height:1.6}
+.pc .yen{grid-column:2;grid-row:1/4;margin:0;font-size:26px!important;white-space:nowrap}
+.pc .yen small{font-size:12px}
+.pc .yen[style]{font-size:17px!important}
+.worries{gap:10px;margin-top:32px}
+.wc{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:18px 18px 18px;border-radius:16px}
+.wc .n{grid-column:1/-1;margin-bottom:8px}
+.wc svg{grid-column:1;grid-row:2/4;width:44px;height:44px;margin:2px 0 0}
+.wc p{grid-column:2;font-size:15px;line-height:1.7}
+.wc small{grid-column:2;margin-top:4px;font-size:12px;line-height:1.7}
+.tile{min-height:300px}
+.tile:not(:first-child) p{display:none}
+.tile .t{padding:14px 70px 16px 18px}
+.tile h3{font-size:16px}
+.tile .ar{right:16px;bottom:16px;width:38px;height:38px}
+}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ab-ph{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#e9e3da}
+.ab-ph img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;display:block}
+.ab-name{display:flex;align-items:baseline;gap:16px;margin:28px 0 22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ab-name span{font:400 12px/1 "Noto Serif JP",serif;letter-spacing:.24em;color:var(--sub)}
+.ab-name b{font:500 30px/1 "Noto Serif JP",serif;letter-spacing:.2em}
+.ab-tx>p{color:var(--ink);line-height:2.1;font-size:15px}.ab-tx>p+p{margin-top:14px}
+.ab-dl{margin:30px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.ab-dl div{display:grid;grid-template-columns:9em 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+.ab-dl dt{font-size:12.5px;color:var(--sub)}.ab-dl dd{margin:0;font-size:14px}
+.flow-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:start;margin-top:64px}
+.flow-wrap .flow{margin-top:0}
+.flow-wrap .step{grid-template-columns:150px 1fr}
+.fl-ph{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#e9e3da}
+.fl-ph img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+@media(max-width:900px){.about,.flow-wrap{grid-template-columns:1fr}.ab-ph{aspect-ratio:4/3}.fl-ph{aspect-ratio:16/10;order:-1}.flow-wrap{margin-top:36px}.flow-wrap .step{grid-template-columns:1fr}.ab-name b{font-size:24px}.ab-dl div{grid-template-columns:7.5em 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
